@@ -91,7 +91,7 @@ rdea report verification/local-capture/loop-001              # 보고서 파일 
 | "갤러리 보여줘" | `rdea gallery --serve` (커밋한 대상만 보인다) |
 | "001 가져와줘" | `rdea get 001` |
 
-**주의:** `rdea save --yes` 는 클론한 사이트를 `origin` 에 그대로 올립니다. 먼저 `git remote set-url origin <내 비공개 저장소>` 로 바꾸고 쓰세요. 공개 저장소에는 클론 결과를 올리지 마세요.
+**주의:** `rdea save` 는 공개 저장소로는 올리지 않습니다. 비공개인지 확인되지 않아도 커밋 전에 멈춥니다. 먼저 `git remote set-url origin <내 비공개 저장소>` 로 바꾸고 쓰세요. `git push` 를 직접 실행하는 것은 막지 못하니, 공개 저장소에 클론 결과를 올리지 마세요.
 
 ## 작동 방식
 

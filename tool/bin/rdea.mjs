@@ -214,7 +214,7 @@ rdea 저장소를 설치, 업데이트, 점검한다. 두 번 실행해도 바�
   save: `rdea save <번호> [--yes] [--remote origin] [--batch-mb 1024] [--message <메시지>]
 
 targets/<id> 의 변경만 검사하고 커밋+푸시한다. --yes 가 없으면 배치 목록만 출력 (dry-run).
-거부 (종료 코드 4): R1 LFS 추적이 아닌 바이너리, R2 verification/에 새로 넣는 캡처 산출물
+거부 (종료 코드 4): R4 공개 저장소이거나 비공개인지 확인되지 않는 remote (끄는 옵션 없음), R1 LFS 추적이 아닌 바이너리, R2 verification/에 새로 넣는 캡처 산출물
 (미디어, 하위 폴더의 html/css/json/txt/log, .immutable-cache), R3 2 GB 초과 파일.
 이미 스테이징된 변경, detached HEAD, 없는 remote 도 거부. 배치마다 커밋 1개, 푸시 후 다음 배치.
 gitignore 된 파일은 변경으로 세지 않는다: 실행 출력 verification/local-capture/, verification/ceiling-load-*/ 는 건너뛴다

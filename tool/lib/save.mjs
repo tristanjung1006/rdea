@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { git, resolveHome, assertRepo, resolveTarget, fmtBytes, isSparse, sparseList } from './repo.mjs';
+import { remoteVisibility } from './public-remote.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (k, d = null) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
@@ -23,6 +24,15 @@ const branch = git(HOME, ['symbolic-ref', '--short', '-q', 'HEAD'], { allowFail:
 if (!branch) die('HEAD가 브랜치에 있지 않습니다 (detached). 브랜치를 체크아웃한 뒤 다시 실행하세요.');
 const remoteUrl = git(HOME, ['remote', 'get-url', REMOTE], { allowFail: true }).out;
 if (!remoteUrl) die(`remote가 없습니다: ${REMOTE}`);
+// R4: before anything is staged, every push address must be a private (or local) repository. There is no override.
+for (const u of git(HOME, ['remote', 'get-url', '--push', '--all', REMOTE]).out.split('\n').filter(Boolean)) {
+  const v = await remoteVisibility(u, HOME); const shown = u.replace(/\/\/[^/@]*@/, '//');
+  if (v.verdict === 'public') die(`거부: R4 공개 저장소에는 클론을 올릴 수 없습니다 (${shown}, ${v.why}). 커밋도 하지 않았습니다. 비공개 저장소로 바꾸세요: git remote set-url ${REMOTE} <비공개 저장소>`, 4);
+  if (v.verdict === 'unknown') {
+    if (YES) die(`거부: R4 비공개 저장소인지 확인하지 못했습니다 (${shown}, ${v.why}). 커밋도 하지 않았습니다. 네트워크와 주소를 확인한 뒤 다시 실행하세요.`, 4);
+    console.log(`(주의) 비공개 저장소인지 확인하지 못했습니다 (${shown}, ${v.why}). 이 상태에서는 --yes 가 거부됩니다.`);
+  }
+}
 if (git(HOME, ['diff', '--cached', '--quiet'], { allowFail: true }).code !== 0) die('이미 스테이징된 변경이 있습니다. 같이 커밋되지 않도록 먼저 정리하세요 (git restore --staged <파일>).');
 
 // ---- changed files (porcelain v1 -z, no rename pairing: a rename is a delete + an add) ----------------------------------

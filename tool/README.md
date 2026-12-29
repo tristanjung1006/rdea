@@ -23,7 +23,7 @@ alias는 대화형 셸에만 있다. 에이전트는 `node ~/rdea/tool/bin/rdea.
 | `rdea setup [--dir ~/rdea]` | 이미 있으면 현재 브랜치를 `git pull --ff-only` (커밋 안 한 변경, detached HEAD, fast-forward 불가면 거부. reset/stash 안 함. sparse 폴더와 get 대상 유지). 없으면: 도구 확인 → 부분 클론 → sparse(tool skills docs gallery) → `git lfs install --local` + 갤러리 미디어 → 루트 `npm ci`(이미 맞으면 건너뜀) → headless chromium(실행되면 건너뜀). rdea가 아닌 기존 폴더는 `<폴더>.bak-<시각>`으로 옮긴다 |
 | `rdea get <번호> [--full]` | `targets/<id>/site` + site 안 심볼릭 링크가 가리키는 폴더(예: `public/_a -> source/assets`)를 받고 미디어를 채운다. 크기·시간·남은 포인터(0이어야 함) 출력. `--full`은 대상 전체 |
 | `rdea gallery [--refresh [--only ..]] [--serve]` | 사이트 썸네일 그리드 한 페이지(썸네일 + 사이트 이름, 누르면 원본 사이트가 새 탭으로). 원본 URL이 없으면 "URL 없음". 기본 출력 `~/.cache/rdea/gallery/`(저장소 밖). `--refresh`는 원본 URL마다 라이브 1번 로드해 첫 화면(1440x900)을 새로 찍는다: gallery 가드 모드(모든 호스트, GET/HEAD만, 이 명령 전용), 한 사이트씩 2초 이상 간격, 실패하면 이전 썸네일 유지. 원본 URL이 바뀐 대상은 `gallery/url-overrides.json`(날짜, 이전 URL, 사유)에 적는다 |
-| `rdea save <번호> [--yes]` | `targets/<id>` 변경만 검사 → 1 GB 배치마다 커밋 1개 + 푸시. `--yes` 없으면 목록만. LFS가 아닌 바이너리, verification/에 다시 넣는 캡처 산출물, 2 GB 초과 파일은 거부(종료 코드 4) |
+| `rdea save <번호> [--yes]` | `targets/<id>` 변경만 검사 → 1 GB 배치마다 커밋 1개 + 푸시. `--yes` 없으면 목록만. LFS가 아닌 바이너리, verification/에 다시 넣는 캡처 산출물, 2 GB 초과 파일은 거부(종료 코드 4). remote가 공개 저장소이거나 비공개인지 확인되지 않으면 커밋 전에 거부(R4, 종료 코드 4, 끄는 옵션 없음) |
 
 에이전트 스킬: `tool/plugin/rdea/skills/rdea` (설치 확인, 갤러리, 기존 클론 참고, 새 클론은 `tool/plugin/rdea/skills/clone-site` 방법론으로 안내, 저장). 방법론 스킬 `clone-site` 는 같은 플러그인 안에 있다. Claude Code는 `--plugin-dir` 로, Codex는 `~/.agents/skills/` 링크로 연결한다 (루트 README "에이전트에 연결하기"). 예전 경로 `skills/clone-site` 는 새 위치를 가리키는 심볼릭 링크로 남겨 두었다.
 
@@ -243,7 +243,7 @@ rdea report verification/local-capture/loop-001              # <실행 폴더>/r
 
 ## 시험 (로컬, 네트워크 없음)
 
-`node tool/test/<이름>.mjs`: guard-test(가드 규칙), bypass-test(M4.1 우회 15개), breaker-netfail-test(차단기·네트워크 실패 함정), p11-guard-test(G1-G4, 리다이렉트), p11-live-run-test(live-run W1-W4), p12-proxy-test(P12 가드 프록시·G5, 로컬 자체 서명 TLS 서버 포함), onboarding-test(init 위치·save 해석, 사전 확인 기본값 `/`, 시작 라우트 full 티어, full 티어 0개 WARNING, capture --out). 모두 통과면 종료 코드 0.
+`node tool/test/<이름>.mjs`: guard-test(가드 규칙), bypass-test(M4.1 우회 15개), breaker-netfail-test(차단기·네트워크 실패 함정), p11-guard-test(G1-G4, 리다이렉트), p11-live-run-test(live-run W1-W4), p12-proxy-test(P12 가드 프록시·G5, 로컬 자체 서명 TLS 서버 포함), public-remote-test(R4 공개 저장소 거부), onboarding-test(init 위치·save 해석, 사전 확인 기본값 `/`, 시작 라우트 full 티어, full 티어 0개 WARNING, capture --out). 모두 통과면 종료 코드 0.
 
 ## report 크기
 
