@@ -1,0 +1,7 @@
+{
+  "name": "rdea",
+  "version": "0.5.0",
+  "description": "rdea 저장소 도구: 설치, 클론 대상 받기, 갤러리, 검증 하니스, 저장. 방법론 스킬 clone-site 를 함께 담는다 (rdea 도구 자체는 install.sh 로 ~/rdea 에 설치).",
+  "author": { "name": "tristanjung1006" },
+  "keywords": ["rdea", "clone", "gallery", "design-reference"]
+}

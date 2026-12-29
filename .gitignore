@@ -1,0 +1,50 @@
+node_modules/
+.next/
+dist/
+.DS_Store
+*.log
+.env
+.env.local
+_scratch/
+
+# authed-clone session cache (never commit)
+**/.auth/
+.clone-auth/
+
+# --- keep only genuinely-uncommittable caches ignored ---
+# (source extraction dumps + verification screenshots ARE now committed per request)
+.playwright-cli/
+templates/*/generated/motion/
+
+# Cloudflare clearance / session state — NEVER commit (contains session tokens)
+.auth/
+
+# 클론 작업 스크래치 — 인증 캡처가 들어간다. 커밋 금지
+.clone-scratch/
+
+# Claude Code runtime lock
+.claude/*.lock
+
+# --- rdea (2026-12-07): local-only state, never pushed ---
+.venv*/
+**/.venv/
+__pycache__/
+*.pyc
+.omc/
+.omx/
+.claude/settings.local.json
+.claude/worktrees/
+.venv-compare/
+# regenerable build output (rebuild with each template's build script)
+dist-base/
+*.tmp-build-*/
+
+# rdea run outputs (2026-12-14): the paths rdea documents for capture-local (default verification/local-capture/run,
+# documented --out verification/local-capture/loop-NNN) and the ceiling second load (capture --out
+# verification/ceiling-load-N). They hold PNGs and per-job JSON; `rdea save` skips them (git status omits ignored files).
+# md reports inside a run folder (rdea score's visual-diff-inspection.md, hand-written notes) stay committable (re-included
+# below), as does verification/ceiling.json (outside these folders). Files already tracked are not affected.
+targets/*/verification/local-capture/**
+!targets/*/verification/local-capture/**/
+!targets/*/verification/local-capture/**/*.md
+targets/*/verification/ceiling-load-*/

@@ -1,0 +1,22 @@
+{
+  "target": "<Target>",
+  "reference_url": "",
+  "local_url": "",
+  "viewports": [
+    { "name": "desktop", "width": 1440, "height": 900 },
+    { "name": "mobile", "width": 390, "height": 844 }
+  ],
+  "routes": ["/"],
+  "score_weights": {
+    "desktop-hero": 0.25,
+    "desktop-full": 0.35,
+    "mobile-hero": 0.20,
+    "mobile-full": 0.20
+  },
+  "required_outputs": [
+    "scorecard.json",
+    "compare-report.json",
+    "interaction-candidates.json",
+    "interaction-matrix.json"
+  ]
+}

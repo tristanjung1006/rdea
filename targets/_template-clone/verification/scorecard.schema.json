@@ -1,0 +1,35 @@
+{
+  "version": 2,
+  "loop": "001",
+  "weighted_score": 0,
+  "ceiling_score": null,
+  "ceiling_basis": "",
+  "normalized_score": null,
+  "passed": false,
+  "lowest_scoring_gap": "",
+  "blocking_pairs": [],
+  "pairs": [
+    {
+      "name": "desktop-hero",
+      "viewport": "1440x900",
+      "kind": "hero",
+      "weight": 0.25,
+      "rms": null,
+      "score_approx": null,
+      "mae": null,
+      "mae_score": null,
+      "pixel_tolerance": {
+        "within_5": null,
+        "within_10": null,
+        "within_20": null,
+        "within_35": null
+      },
+      "threshold": 90,
+      "passed": false,
+      "ref": "",
+      "local": "",
+      "diff": ""
+    }
+  ],
+  "state_pairs": []
+}

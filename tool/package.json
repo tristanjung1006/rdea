@@ -1,0 +1,13 @@
+{
+  "name": "rdea",
+  "version": "0.1.0-m1",
+  "private": true,
+  "type": "module",
+  "description": "Clone verification harness (port of the 069 capture/settle/score pipeline). Dependencies (playwright 1.60.0, pngjs, parse5) are resolved from the repo-root node_modules; this package declares none of its own.",
+  "bin": {
+    "rdea": "bin/rdea.mjs"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}
